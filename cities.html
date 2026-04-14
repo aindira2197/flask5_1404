@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Shaharlar</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: auto;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #f2f2f2;
+        }
+        .zich { color: red; font-weight: bold; }
+        .ortacha { color: orange; font-weight: bold; }
+        .siyrak { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2 align="center">Shaharlar jadvali</h2>
+
+<table>
+    <tr>
+        <th>Shahar</th>
+        <th>Aholi</th>
+        <th>Maydon (km²)</th>
+        <th>Zichlik</th>
+        <th>Mintaqa</th>
+    </tr>
+
+    {% for c in cities %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.population }}</td>
+        <td>{{ c.area }}</td>
+        <td>
+            {{ c.density }}
+            {% if c.density > 5000 %}
+                <span class="zich">(Zich)</span>
+            {% elif c.density >= 2000 %}
+                <span class="ortacha">(O'rtacha)</span>
+            {% else %}
+                <span class="siyrak">(Siyrak)</span>
+            {% endif %}
+        </td>
+        <td>{{ c.region }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<h3 align="center">
+    🏆 Eng ko‘p aholili shahar: {{ max_city.name }} ({{ max_city.population }})
+</h3>
+
+</body>
+</html>
